@@ -18,7 +18,7 @@
 <head>
     <partial name="_Head" model="b" />
 </head>
-<body class="app-body">
+<body class="app-body @(role == Roles.Student || role == Roles.Tutor ? "has-tabbar" : "")">
 @if (!signedIn || setupPending)
 {
     <main class="container py-4">@RenderBody()</main>
@@ -30,7 +30,7 @@ else
         <aside class="sidebar" id="sidebar" aria-label="Main menu">
             <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
                 @if (!string.IsNullOrEmpty(b.LogoPath)) { <img src="@b.LogoPath" alt="" class="brand-logo" /> }
-                else { <span class="mark">@b.IdPrefix<span class="dot">.</span></span> }
+                else { <span class="mark">@(b.IdPrefix.Length > 0 ? b.IdPrefix[..1] : "Q")<span class="ma">@(b.IdPrefix.Length > 1 ? b.IdPrefix[1..] : "A")</span></span> }
                 <span class="brand-name">@b.AcademyName</span>
             </a>
 
@@ -142,6 +142,27 @@ else
                 @RenderBody()
                 <footer class="app-footer"><span>&copy; @DateTime.UtcNow.Year @b.AcademyName</span></footer>
             </main>
+
+            @if (role == Roles.Student)
+            {
+                <nav class="tabbar no-print" aria-label="Quick menu">
+                    <a class="@Active("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-house"></i><span>Home</span></a>
+                    <a class="@Active("Sessions")" asp-controller="Sessions" asp-action="Index"><i class="bi bi-calendar3"></i><span>Classes</span></a>
+                    <a class="@Active("Plans")" asp-controller="Plans" asp-action="Index"><i class="bi bi-journal-text"></i><span>Plans</span></a>
+                    <a class="@Active("Progress")" asp-controller="Progress" asp-action="Mine"><i class="bi bi-bar-chart-line"></i><span>Progress</span></a>
+                    <button type="button" data-nav-open><i class="bi bi-list"></i><span>More</span></button>
+                </nav>
+            }
+            else if (role == Roles.Tutor)
+            {
+                <nav class="tabbar no-print" aria-label="Quick menu">
+                    <a class="@Active("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-house"></i><span>Home</span></a>
+                    <a class="@Active("Sessions")" asp-controller="Sessions" asp-action="Index"><i class="bi bi-calendar3"></i><span>Classes</span></a>
+                    <a class="@Active("Plans")" asp-controller="Plans" asp-action="Index"><i class="bi bi-journal-text"></i><span>Plans</span></a>
+                    <a class="@Active("Performance")" asp-controller="Performance" asp-action="Mine"><i class="bi bi-speedometer2"></i><span>Performance</span></a>
+                    <button type="button" data-nav-open><i class="bi bi-list"></i><span>More</span></button>
+                </nav>
+            }
         </div>
     </div>
 }

@@ -16,7 +16,7 @@
             }
             else
             {
-                <span class="mark mark-lg">@b.IdPrefix<span class="dot">.</span></span>
+                <span class="mark mark-lg">@(b.IdPrefix.Length > 0 ? b.IdPrefix[..1] : "Q")<span class="ma">@(b.IdPrefix.Length > 1 ? b.IdPrefix[1..] : "A")</span></span>
             }
             <span class="auth-name">@b.AcademyName</span>
             @if (!string.IsNullOrWhiteSpace(b.Tagline))

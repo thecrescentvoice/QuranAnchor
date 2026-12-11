@@ -101,19 +101,19 @@ else
                     plugins: { legend: { position: 'bottom' } } };
 
                 new Chart(document.getElementById('chartAttendance'), { type: 'bar', data: { labels: d.labels, datasets: [
-                    { label: 'Held', data: d.held, backgroundColor: '#5B3FD9' },
-                    { label: 'Missed', data: d.absent, backgroundColor: '#D61F4B' },
-                    { label: 'Excused', data: d.excused, backgroundColor: '#F2B01E' },
+                    { label: 'Held', data: d.held, backgroundColor: '#1B3A48' },
+                    { label: 'Missed', data: d.absent, backgroundColor: '#B83A2B' },
+                    { label: 'Excused', data: d.excused, backgroundColor: '#D8B87B' },
                     { label: 'Other (not held)', data: d.other, backgroundColor: '#9AA7B0' }] }, options: stacked });
 
                 new Chart(document.getElementById('chartGoals'), { type: 'bar', data: { labels: d.labels, datasets: [
-                    { label: 'Goal achieved', data: d.yes, backgroundColor: '#1F9D6B' },
-                    { label: 'Partly', data: d.partly, backgroundColor: '#F2B01E' },
-                    { label: 'Not achieved', data: d.no, backgroundColor: '#D61F4B' }] }, options: stacked });
+                    { label: 'Goal achieved', data: d.yes, backgroundColor: '#1E8A5A' },
+                    { label: 'Partly', data: d.partly, backgroundColor: '#D8B87B' },
+                    { label: 'Not achieved', data: d.no, backgroundColor: '#B83A2B' }] }, options: stacked });
 
                 new Chart(document.getElementById('chartTrend'), { type: 'line', data: { labels: d.labels, datasets: [
-                    { label: 'Goals reached', data: d.goal, borderColor: '#5B3FD9', backgroundColor: '#5B3FD9', tension: .25, spanGaps: false },
-                    { label: 'Daily tasks handed in', data: d.tasks, borderColor: '#F2B01E', backgroundColor: '#F2B01E', tension: .25, spanGaps: false },
+                    { label: 'Goals reached', data: d.goal, borderColor: '#1B3A48', backgroundColor: '#1B3A48', tension: .25, spanGaps: false },
+                    { label: 'Daily tasks handed in', data: d.tasks, borderColor: '#D8B87B', backgroundColor: '#D8B87B', tension: .25, spanGaps: false },
                     { label: 'Arrived on time', data: d.onTime, borderColor: '#0B8F96', backgroundColor: '#0B8F96', tension: .25, spanGaps: false }] },
                     options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + '%'; } } } }, plugins: { legend: { position: 'bottom' } } } });
             })();

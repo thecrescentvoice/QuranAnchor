@@ -20,10 +20,10 @@ public class PdfService(
     IHostEnvironment env,
     IConfiguration config) : IPdfService
 {
-    private const string Violet = "#8B5CFF";
-    private const string Cyan = "#5CE1E6";
-    private const string Magenta = "#D61F9F";
-    private const string Ink = "#2F3B3E";
+    private const string Violet = "#1B3A48";
+    private const string Cyan = "#D8B87B";
+    private const string Magenta = "#8F6D2C";
+    private const string Ink = "#16262F";
     private const string Soft = "#5B6B6F";
     private const string Line = "#E3E6EF";
     private const string Tint = "#F1F3FA";
@@ -68,12 +68,7 @@ public class PdfService(
     private static string MonthName(int year, int month) => new DateTime(year, month, 1).ToString("MMMM yyyy");
 
     private static void TopBand(IContainer c) =>
-        c.Row(r =>
-        {
-            r.RelativeItem().Height(5).Background(Violet);
-            r.RelativeItem().Height(5).Background(Cyan);
-            r.RelativeItem().Height(5).Background(Magenta);
-        });
+        c.Height(5).Background(Cyan);   // one gold line, from the logo
 
     private static void Heading(ColumnDescriptor col, string text) =>
         col.Item().PaddingTop(6).Text(text).FontSize(12).SemiBold().FontColor(Violet);
@@ -147,7 +142,7 @@ public class PdfService(
 
                 page.Header().Column(h =>
                 {
-                    h.Item().Background("#17262F").PaddingVertical(22).PaddingHorizontal(36).Row(row =>
+                    h.Item().Background("#152731").PaddingVertical(22).PaddingHorizontal(36).Row(row =>
                     {
                         row.RelativeItem().AlignMiddle().Column(c =>
                         {

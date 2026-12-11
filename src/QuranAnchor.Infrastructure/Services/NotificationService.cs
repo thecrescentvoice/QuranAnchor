@@ -48,8 +48,8 @@ public class NotificationService(
         var b = await settings.GetBrandingAsync();
         var body = string.Concat(paragraphs.Select(p => $"<p style=\"margin:0 0 12px\">{p}</p>"));
         return $"""
-            <div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#2F3B3E;line-height:1.5;max-width:560px">
-              <div style="height:4px;background:linear-gradient(90deg,#8B5CFF,#5CE1E6,#D61F9F);margin-bottom:16px"></div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#16262F;line-height:1.5;max-width:560px">
+              <div style="height:4px;background:#D8B87B;margin-bottom:16px"></div>
               <h2 style="font-size:20px;margin:0 0 12px">{WebUtility.HtmlEncode(heading)}</h2>
               {body}
               <p style="color:#5B6B6F;font-size:14px;margin-top:20px">{WebUtility.HtmlEncode(b.AcademyName)}</p>

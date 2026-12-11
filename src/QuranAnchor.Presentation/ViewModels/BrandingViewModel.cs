@@ -34,12 +34,12 @@ public class BrandingViewModel
     public string IdPrefix { get; set; } = string.Empty;
 
     [Required]
-    [RegularExpression(@"^#[0-9a-fA-F]{6}$", ErrorMessage = "Use a colour like #5B3FD9.")]
+    [RegularExpression(@"^#[0-9a-fA-F]{6}$", ErrorMessage = "Use a colour like #1B3A48.")]
     [Display(Name = "Main colour")]
     public string PrimaryColor { get; set; } = string.Empty;
 
     [Required]
-    [RegularExpression(@"^#[0-9a-fA-F]{6}$", ErrorMessage = "Use a colour like #5CE1E6.")]
+    [RegularExpression(@"^#[0-9a-fA-F]{6}$", ErrorMessage = "Use a colour like #D8B87B.")]
     [Display(Name = "Accent colour")]
     public string AccentColor { get; set; } = string.Empty;
 

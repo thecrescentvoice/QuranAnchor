@@ -70,8 +70,8 @@
                 var d = JSON.parse(document.getElementById('perfData').textContent);
                 Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
                 new Chart(document.getElementById('chartPerf'), { type: 'bar', data: { labels: d.labels, datasets: [
-                    { label: 'Classes held', data: d.held, backgroundColor: '#5B3FD9' },
-                    { label: 'Feedback written', data: d.written, backgroundColor: '#1F9D6B' },
+                    { label: 'Classes held', data: d.held, backgroundColor: '#1B3A48' },
+                    { label: 'Feedback written', data: d.written, backgroundColor: '#D8B87B' },
                     { label: 'Written within a day', data: d.onTime, backgroundColor: '#0B8F96' }] },
                     options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { position: 'bottom' } } } });
             })();

@@ -14,8 +14,8 @@ public sealed record BrandingSettings
     public string SupervisorWhatsApp { get; init; } = "";
     /// <summary>Used for new Student and Tutor IDs, for example QA-STU-0007.</summary>
     public string IdPrefix { get; init; } = "QA";
-    public string PrimaryColor { get; init; } = "#5B3FD9";
-    public string AccentColor { get; init; } = "#5CE1E6";
+    public string PrimaryColor { get; init; } = "#1B3A48";
+    public string AccentColor { get; init; } = "#D8B87B";
     public string LogoPath { get; init; } = "";
     /// <summary>Shown to parents on invoices: where and how to pay class fees (for example the bank account).</summary>
     public string FeeInstructions { get; init; } = "";
